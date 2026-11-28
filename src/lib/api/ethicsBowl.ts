@@ -92,6 +92,10 @@ export interface VolunteerRegistration {
   fullName: string;
   email: string;
   phone: string;
+  /** The chosen option, or "Other: …" with what they typed. */
+  affiliation: string;
+  /** Only for students and professors. */
+  department: string;
   fullDay: string;
   /** Only when not available for the full day. */
   availableHours: string;

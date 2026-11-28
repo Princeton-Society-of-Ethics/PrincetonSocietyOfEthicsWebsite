@@ -24,6 +24,7 @@ import Input from "@/components/ui/Input";
 import Textarea from "@/components/ui/Textarea";
 import { ethicsBowlRegistration, isRegistrationOpen } from "@/content/ethicsBowlRegistration";
 import {
+  affiliationOptions,
   ethicsBowlVolunteer,
   eventYear,
   heardFromOptions,
@@ -236,6 +237,7 @@ function VolunteerForm() {
     const data = new FormData(e.currentTarget);
     const field = (name: string) => String(data.get(name) ?? "").trim();
     const heard = field("heardFrom");
+    const affiliation = field("affiliation");
 
     setStatus({ kind: "submitting" });
     const result = await submitVolunteerRegistration({
@@ -244,6 +246,8 @@ function VolunteerForm() {
       fullName: field("fullName"),
       email: field("email"),
       phone: field("phone"),
+      affiliation: affiliation === "Other" ? `Other: ${field("affiliationOther")}` : affiliation,
+      department: affiliation && affiliation !== "Other" ? field("department") : "",
       fullDay: field("fullDay"),
       availableHours: field("fullDay") === "No" ? field("availableHours") : "",
       priorExperience: field("priorExperience"),
@@ -390,6 +394,36 @@ function VolunteerForm() {
                       />
                     </FormField>
                   </div>
+                  <RadioGroup
+                    name="affiliation"
+                    legend="Are you an undergraduate student, graduate student, or professor?"
+                    options={affiliationOptions}
+                    labelFor={(option) =>
+                      option === "Other" ? "Other (staff, community member, etc.)" : option
+                    }
+                  />
+                  {values.affiliation === "Other" && (
+                    <FormField id="affiliationOther" label="Please specify">
+                      <Input
+                        id="affiliationOther"
+                        name="affiliationOther"
+                        placeholder="University staff"
+                        className={cn("h-12 animate-fade-in", fieldGlow)}
+                        required
+                      />
+                    </FormField>
+                  )}
+                  {values.affiliation && values.affiliation !== "Other" && (
+                    <FormField id="department" label="What department are you in?">
+                      <Input
+                        id="department"
+                        name="department"
+                        placeholder="Philosophy"
+                        className={cn("h-12 animate-fade-in", fieldGlow)}
+                        required
+                      />
+                    </FormField>
+                  )}
                 </FormStep>
 
                 <FormStep {...stepProps(2)}>
@@ -539,6 +573,7 @@ function Intro({ onStart }: { onStart: () => void }) {
   ];
   const checklist = [
     "Your full name, email address, and cell phone number",
+    "Whether you're an undergraduate, graduate student, or professor, and your department",
     "Which roles you'd like to serve in: judge, moderator, or assistant",
     `Your availability on ${event.date}`,
     "Any previous Ethics Bowl or similar experience (optional)",
@@ -643,6 +678,10 @@ function Review({
 }) {
   const get = (name: string) => values[name]?.trim() ?? "";
   const heard = get("heardFrom") === "Other" ? `Other: ${get("heardFromOther")}` : get("heardFrom");
+  const affiliation =
+    get("affiliation") === "Other"
+      ? `Other: ${get("affiliationOther")}`
+      : [get("affiliation"), get("department")].filter(Boolean).join(", ");
   const groups: { step: number; rows: [string, ReactNode][] }[] = [
     {
       step: 0,
@@ -651,7 +690,13 @@ function Review({
         ["More than one role", get("multipleRoles")],
       ],
     },
-    { step: 1, rows: [["Contact", [get("fullName"), get("email"), get("phone")].join("\n")]] },
+    {
+      step: 1,
+      rows: [
+        ["Contact", [get("fullName"), get("email"), get("phone")].join("\n")],
+        ["Affiliation", affiliation],
+      ],
+    },
     {
       step: 2,
       rows: [
