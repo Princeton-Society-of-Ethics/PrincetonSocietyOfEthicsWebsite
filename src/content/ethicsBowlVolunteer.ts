@@ -56,6 +56,14 @@ export const volunteerRoles: VolunteerRole[] = [
   },
 ];
 
+/** "Other" covers staff and community members, who are also welcome to volunteer. */
+export const affiliationOptions = [
+  "Undergraduate Student",
+  "Graduate Student",
+  "Professor",
+  "Other",
+] as const;
+
 export const heardFromOptions = [
   "University or Department Email",
   "Ethics Bowl Website",
