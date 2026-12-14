@@ -7,6 +7,10 @@ export interface TeamMember {
   linkedinUrl?: string | null;
   /** University faculty profile URL (e.g. a department people page). */
   facultyPageUrl?: string;
+  /** Personal website URL. */
+  websiteUrl?: string;
+  /** CV URL, e.g. a PDF under /public/documents. */
+  cvUrl?: string;
   /** Path under /public, e.g. /images/team/jane-doe.png. Falls back to initials. */
   imageSrc?: string;
   imageAlt?: string;
@@ -42,6 +46,10 @@ function member(
     ...extras,
   };
 }
+
+/** Tenzin's CV, shared from Google Drive. */
+const TENZIN_CV_URL =
+  "https://drive.google.com/file/d/1H2UOnN0FOgqaR_Vy4hyUG4C96ylSJ3rA/view?usp=sharing";
 
 export const advisors: TeamMember[] = [
   {
@@ -80,7 +88,7 @@ export const teamGroups: TeamGroup[] = [
     title: "Executive board",
     members: [
       member("Joel Ibabao", "President", "joel-ibabao", {
-        linkedinUrl: "https://www.linkedin.com/in/joel-ibabao",
+        websiteUrl: "https://joelibabao.com",
       }),
       {
         name: "Maribel Crespo",
@@ -110,7 +118,7 @@ export const teamGroups: TeamGroup[] = [
             affiliation: "PhD student in Philosophy at Princeton",
           },
           member("Tenzin Namgyal", "Consultant", "tenzin-namgyal", {
-            linkedinUrl: "https://www.linkedin.com/in/tenzin-namgyal",
+            cvUrl: TENZIN_CV_URL,
           }),
         ],
       },
@@ -149,7 +157,7 @@ export const teamGroups: TeamGroup[] = [
     title: "Ethics Olympiad",
     members: [
       member("Tenzin Namgyal", "Coach", "tenzin-namgyal", {
-        linkedinUrl: "https://www.linkedin.com/in/tenzin-namgyal",
+        cvUrl: TENZIN_CV_URL,
       }),
       member("Alexandra Oprea", "Consultant", "alexandra-oprea", {
         facultyPageUrl:
@@ -161,11 +169,9 @@ export const teamGroups: TeamGroup[] = [
     eyebrow: "Publication",
     title: "Telos Magazine",
     members: [
-      {
-        name: "Doris Lee",
-        role: "Creative Director",
-        linkedinUrl: "https://www.linkedin.com/in/doris-lee",
-      },
+      member("Oliver Yukica", "Chief Interview Editor", "oliver-yukica", {
+        linkedinUrl: "https://www.linkedin.com/in/oliver-yukica-98a7852a1/",
+      }),
       member("Sabrina Wang", "Print Manager", "sabrina-wang", {
         linkedinUrl: "https://www.linkedin.com/in/sabrina-wang",
       }),

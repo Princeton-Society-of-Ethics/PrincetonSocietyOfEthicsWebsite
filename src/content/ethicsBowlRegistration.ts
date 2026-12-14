@@ -2,7 +2,7 @@
  * NJ High School Ethics Bowl team registration.
  *
  * Registration is seasonal. While it is open, the site shows the form at
- * /register (also reachable at /njhseb) and links to it from the home page,
+ * /register and links to it from the home page, the NJ Ethics Bowl page (/njhseb),
  * the menu, the footer, and the Initiatives page. When it closes, every one of
  * those links disappears and /register shows a short "registration is closed"
  * notice for anyone following an old link.
@@ -17,7 +17,7 @@
 
 export const ethicsBowlRegistration = {
   /** Manual on/off switch for registration. */
-  isOpen: true,
+  isOpen: false,
   /**
    * Optional deadline. Once it passes, registration closes automatically even
    * if `isOpen` is still true. ISO 8601 with an offset, e.g.

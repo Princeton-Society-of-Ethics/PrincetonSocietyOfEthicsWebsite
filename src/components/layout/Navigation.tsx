@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Button from "@/components/ui/Button";
+import CtaLink from "@/components/ui/CtaLink";
 import { ethicsBowlRegistration, isRegistrationOpen } from "@/content/ethicsBowlRegistration";
 import { isVolunteerFormOpen } from "@/content/ethicsBowlVolunteer";
-import { menuNav, primaryNav } from "@/content/site";
+import { menuNav, primaryNav, siteConfig, type NavItem } from "@/content/site";
 import { cn } from "@/lib/utils";
 import Logo from "./Logo";
 
@@ -71,11 +72,11 @@ export default function Navigation() {
                 {item.label}
               </Link>
             ))}
-            <Link to="/join">
+            <a href={siteConfig.inquiryHref}>
               <Button size="sm" className="px-6">
-                JOIN US
+                INQUIRE
               </Button>
-            </Link>
+            </a>
           </div>
 
           <button
@@ -116,6 +117,72 @@ export default function Navigation() {
   );
 }
 
+const menuLinkClass =
+  "block font-serif text-2xl font-light text-foreground transition-colors duration-300 hover:text-primary md:text-3xl";
+
+/**
+ * A menu item with sub-links (INITIATIVES): an arrow beside the label opens the
+ * list on mouse hover, or when clicked or tapped (touch screens, keyboard).
+ */
+function SubMenu({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const listId = `submenu-${item.label.toLowerCase()}`;
+
+  return (
+    <div
+      className="group/sub"
+      data-open={isOpen || undefined}
+      // Hover only for a real mouse: a tap also fires pointer events, and would
+      // open the list just before the arrow's click toggled it shut again.
+      onPointerEnter={(event) => event.pointerType === "mouse" && setIsOpen(true)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && setIsOpen(false)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
+    >
+      <div className="flex items-center gap-3">
+        <Link to={item.href} onClick={onNavigate} className={cn(menuLinkClass, "inline-block")}>
+          {item.label}
+        </Link>
+        <button
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls={listId}
+          aria-label={`Show ${item.label.toLowerCase()}`}
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-foreground/60 transition-colors hover:bg-primary/10 hover:text-primary group-data-[open]/sub:text-primary"
+        >
+          <ChevronRight
+            className="h-5 w-5 transition-transform duration-300 group-data-[open]/sub:rotate-90"
+            aria-hidden
+          />
+        </button>
+      </div>
+
+      {/* Grid rows animate the list's height from 0 to its natural size */}
+      <div
+        id={listId}
+        className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out group-data-[open]/sub:grid-rows-[1fr] group-data-[open]/sub:opacity-100"
+      >
+        <ul className="min-h-0 space-y-2 overflow-hidden border-l border-primary/40 pl-5 group-data-[open]/sub:mt-3">
+          {item.children?.map((child) => (
+            <li key={child.href}>
+              <Link
+                to={child.href}
+                onClick={onNavigate}
+                tabIndex={isOpen ? undefined : -1}
+                className="font-serif text-lg font-light text-foreground/70 transition-colors hover:text-primary md:text-xl"
+              >
+                {child.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function MenuOverlay({ onClose }: { onClose: () => void }) {
   // Mount in the hidden state, then animate in on the next frame.
   const [isVisible, setIsVisible] = useState(false);
@@ -143,18 +210,22 @@ function MenuOverlay({ onClose }: { onClose: () => void }) {
           <h2 className="mb-12 font-serif text-4xl font-bold text-foreground md:text-5xl">Menu</h2>
           <nav className="space-y-6">
             {menuNav.map((item, index) => (
-              <Link
+              <div
                 key={item.href}
-                to={item.href}
-                onClick={onClose}
                 className={cn(
-                  "block font-serif text-2xl font-light text-foreground transition-all duration-300 hover:text-primary md:text-3xl",
+                  "transition-all duration-300",
                   isVisible ? "translate-x-0 opacity-100" : "-translate-x-8 opacity-0"
                 )}
                 style={{ transitionDelay: isVisible ? `${(index + 1) * 80}ms` : "0ms" }}
               >
-                {item.label}
-              </Link>
+                {item.children ? (
+                  <SubMenu item={item} onNavigate={onClose} />
+                ) : (
+                  <CtaLink href={item.href} onClick={onClose} className={menuLinkClass}>
+                    {item.label}
+                  </CtaLink>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -204,13 +275,13 @@ function MenuOverlay({ onClose }: { onClose: () => void }) {
           <div className="max-w-md">
             <h3 className="mb-4 font-serif text-3xl font-bold text-foreground">Stay Connected</h3>
             <p className="mb-8 text-lg font-light text-foreground/70">
-              Join us for updates on events, articles, and initiatives.
+              Questions, ideas, or want to get involved? Send us an inquiry.
             </p>
-            <Link to="/join" onClick={onClose}>
+            <a href={siteConfig.inquiryHref} onClick={onClose}>
               <Button size="lg" className="w-full">
-                Join Us
+                Inquire
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </div>

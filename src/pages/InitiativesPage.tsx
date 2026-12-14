@@ -3,6 +3,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import PageHero, { Accent } from "@/components/sections/PageHero";
 import CtaLink from "@/components/ui/CtaLink";
 import { initiatives } from "@/content/initiatives";
+import { siteConfig } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export default function InitiativesPage() {
@@ -79,7 +80,7 @@ export default function InitiativesPage() {
       <CtaBanner
         title="Ready to Explore Ethical Questions?"
         description="Whether you're a philosophy major or a computer scientist, an experienced ethicist or someone just beginning to explore these questions, there's a place for you in our community."
-        actions={[{ label: "Join Our Community", href: "/join" }]}
+        actions={[{ label: "Inquire", href: siteConfig.inquiryHref }]}
       />
     </>
   );

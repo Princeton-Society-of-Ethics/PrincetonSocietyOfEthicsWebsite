@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import CtaLink from "@/components/ui/CtaLink";
 import { footerNav, siteConfig } from "@/content/site";
 
 export default function Footer() {
@@ -32,23 +32,13 @@ export default function Footer() {
             <ul className="space-y-4">
               {column.items.map((item) => (
                 <li key={item.label}>
-                  {item.external ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-background/70 transition-colors hover:text-primary"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      to={item.href}
-                      className="text-background/70 transition-colors hover:text-primary"
-                    >
-                      {item.label}
-                    </Link>
-                  )}
+                  <CtaLink
+                    href={item.href}
+                    external={item.external}
+                    className="text-background/70 transition-colors hover:text-primary"
+                  >
+                    {item.label}
+                  </CtaLink>
                 </li>
               ))}
             </ul>
