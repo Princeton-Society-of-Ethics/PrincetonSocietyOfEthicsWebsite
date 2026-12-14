@@ -20,42 +20,43 @@ export interface Initiative {
   cta: { label: string; href: string; external?: boolean };
 }
 
+/**
+ * Each initiative's card on the home page and Initiatives page. Every one also
+ * has its own page (linked from the menu; see initiativeNav in site.ts).
+ */
 export const initiatives: Initiative[] = [
   {
-    title: "The Intercollegiate Ethics Bowl",
+    title: "Princeton Ethics Bowl",
     summary:
-      "A national ethics competition where undergraduates discuss real-world moral issues and defend their team's positions through clear reasoning and thoughtful, respectful dialogue.",
+      "Princeton's team in the Intercollegiate Ethics Bowl, a national competition where undergraduates analyze complex ethical cases and defend their reasoning before opposing teams and judges.",
     details:
-      "The Intercollegiate Ethics Bowl is a national ethics competition where undergraduates discuss real-world moral issues and defend their team's positions. Judges look for clear reasoning, an understanding of different perspectives, and thoughtful, respectful dialogue rather than quick point-scoring.",
+      "The Princeton Ethics Bowl team represents Princeton University in the Intercollegiate Ethics Bowl. Students are evaluated on the clarity and depth of their ethical reasoning and their engagement with competing perspectives. In November 2026, Princeton qualified for the Intercollegiate Ethics Bowl National Championship.",
     icon: Award,
     image: {
       src: "/images/initiatives/ethics-bowl.jpg",
       alt: "Students debating during an Ethics Bowl round",
     },
-    cta: { label: "View moments & gallery", href: "/initiatives/moments" },
+    cta: { label: "About the team", href: "/ethics-bowl" },
   },
   {
     title: "Telos",
     summary:
-      "An ethics magazine that enriches, expands, and sustains the conversation about values. We publish essays by undergraduates who engage critically and creatively with questions of ethics and morality.",
+      "Princeton's undergraduate ethics magazine, exploring the most pressing ethical issues of our time through essays and interviews.",
     details:
-      "Telos is an ethics magazine that enriches, expands, and sustains the conversation about values—the most important conversation any culture and society can have. We publish essays by undergraduate students who engage critically and creatively with questions of ethics and morality.",
+      "We examine moral questions in public policy, emerging technologies, culture, personal identity, and relationships, aiming to make moral philosophy rigorous yet accessible and to encourage intellectual courage, thoughtful disagreement, and reflection on how we ought to live.",
     icon: BookOpen,
     image: {
       src: "/images/initiatives/telos.jpg",
       alt: "Close-up of handwritten notes and analysis",
     },
-    // Linking straight to the PDF of our one published issue until there are
-    // enough issues to justify sending readers to the in-app magazine
-    // (MagazinePage, still routed at /journal and /magazine) instead.
-    cta: { label: "Explore Telos", href: "/documents/telos-issue-1.pdf", external: true },
+    cta: { label: "Explore Telos", href: "/telos" },
   },
   {
     title: "NJ Regional High School Ethics Bowl",
     summary:
-      "We organized the 3rd Annual NJ Regional High School Ethics Bowl at Princeton, with over 100 participants and 16 competing teams analyzing and discussing complex moral questions.",
+      "Hosted by the Princeton Undergraduate Society of Ethics, the tournament brings teams from across New Jersey together to discuss ethical cases.",
     details:
-      "The National High School Ethics Bowl (NHSEB) is a team-based academic competition where students analyze and discuss complex moral questions about real-world issues. We organized the 3rd Annual NJ Regional High School Ethics Bowl at Princeton University, held on January 31, 2026, at the Friend Center, with over 100 participants and 16 competing teams.",
+      "The New Jersey Regional High School Ethics Bowl is part of the National High School Ethics Bowl, a moral and civic education program built on respectful, in-depth discussion. The first-place team qualifies for the National High School Ethics Bowl.",
     icon: GraduationCap,
     image: {
       src: "/images/initiatives/njhseb.jpg",
@@ -63,20 +64,20 @@ export const initiatives: Initiative[] = [
     },
     cta: isRegistrationOpen()
       ? { label: "Register your team", href: "/register" }
-      : { label: "Get involved", href: "/join" },
+      : { label: "About the tournament", href: "/njhseb" },
   },
   {
     title: "Interview Series",
     summary:
-      "An interview series with leading philosophers and ethicists, exploring the ideas that define who we are and what we owe each other.",
+      "Telos's conversations with philosophers, ethicists, and public intellectuals on major questions in moral philosophy and public life.",
     details:
-      "An interview series with leading philosophers and ethicists, exploring the ideas that define who we are and what we owe each other.",
+      "Through these interviews, we explore the ideas that define who we are, how we ought to live, and what we owe one another, bringing philosophical inquiry to a broader audience.",
     icon: Mic,
     image: {
       src: "/images/initiatives/interview-series.jpg",
       alt: "Speaker presenting at a podium",
     },
-    cta: { label: "Listen to episodes", href: "/initiatives/interview-series" },
+    cta: { label: "Watch the interviews", href: "/initiatives/interview-series" },
   },
 ];
 

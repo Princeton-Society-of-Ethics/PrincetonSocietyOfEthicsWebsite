@@ -1,5 +1,7 @@
 import CtaBanner from "@/components/sections/CtaBanner";
 import PageHero, { Accent } from "@/components/sections/PageHero";
+import FounderLink from "@/components/ui/FounderLink";
+import { siteConfig } from "@/content/site";
 
 export default function AboutPage() {
   return (
@@ -10,7 +12,13 @@ export default function AboutPage() {
             Our <Accent>Story</Accent>
           </>
         }
-        subtitle="Founded in 2023 by Joel Ibabao, the Princeton Undergraduate Society of Ethics serves as the university's premier forum for ethical discourse and rigorous moral inquiry on campus."
+        subtitle={
+          <>
+            Founded in 2023 by <FounderLink />, the Princeton Undergraduate Society of Ethics serves
+            as the university's premier forum for ethical discourse and rigorous moral inquiry on
+            campus.
+          </>
+        }
       />
 
       <section className="bg-background py-24 animate-fade-in-up">
@@ -36,13 +44,13 @@ export default function AboutPage() {
             <p className="stagger-4">
               By equipping students with the tools of moral philosophy, we prepare students to
               think, act, and lead with integrity in an increasingly complex and noisy world. Our
-              work draws on the talents of students from diverse majors, including Physics,
-              Computer Science, Public Policy, and Molecular Biology.
+              work draws on the talents of students from diverse majors, including Physics, Computer
+              Science, Public Policy, and Molecular Biology.
             </p>
             <p className="stagger-5">
-              Each member brings not only a distinct set of skills, but also experiences that
-              enrich our conversations in substantive ways. We strive to forge a community that
-              explores the many frontiers of ethics, where every voice has value.
+              Each member brings not only a distinct set of skills, but also experiences that enrich
+              our conversations in substantive ways. We strive to forge a community that explores
+              the many frontiers of ethics, where every voice has value.
             </p>
           </div>
         </div>
@@ -51,7 +59,7 @@ export default function AboutPage() {
       <CtaBanner
         title="Ready to Join the Conversation?"
         description="Whether you're a philosophy major or simply curious about ethics, there's a place for you in our community. Join us as we explore the questions that matter most."
-        actions={[{ label: "Learn More About Joining", href: "/join" }]}
+        actions={[{ label: "Inquire", href: siteConfig.inquiryHref }]}
       />
     </>
   );

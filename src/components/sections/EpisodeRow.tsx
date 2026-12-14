@@ -19,6 +19,9 @@ export default function EpisodeRow({ episode }: { episode: PodcastEpisode }) {
         >
           {episode.guest}
         </span>
+        {episode.topic && (
+          <span className="mt-1 block font-serif italic text-foreground/70">{episode.topic}</span>
+        )}
         {episode.affiliation && (
           <span className="mt-1 block text-muted-foreground">{episode.affiliation}</span>
         )}

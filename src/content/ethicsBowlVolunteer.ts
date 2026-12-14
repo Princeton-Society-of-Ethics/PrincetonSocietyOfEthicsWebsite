@@ -56,6 +56,18 @@ export const volunteerRoles: VolunteerRole[] = [
   },
 ];
 
+/**
+ * Time windows volunteers can pick on the availability step (several allowed),
+ * matching the organizers' Microsoft Form. Picking all of them means the full day.
+ */
+export const availabilityWindows = [
+  "9:30 to 10:40 a.m.",
+  "10:50 a.m. to noon",
+  "12:55 to 2:05 p.m.",
+  "2:30 to 3:40 p.m.",
+  "3:50 to 5:00 p.m.",
+] as const;
+
 /** "Other" covers staff and community members, who are also welcome to volunteer. */
 export const affiliationOptions = [
   "Undergraduate Student",

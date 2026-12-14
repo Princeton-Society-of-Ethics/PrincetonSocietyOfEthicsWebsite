@@ -14,8 +14,12 @@ export const siteConfig = {
   shortName: "Princeton Society of Ethics",
   founded: 2023,
   founder: "Joel Ibabao",
+  /** Linked wherever the founder's name appears. */
+  founderUrl: "https://joelibabao.com",
   /** General contact address, used by "Get in touch" buttons. */
   contactEmail: "ethics@princeton.edu",
+  /** Where every "Inquire" button points: an inquiry email to the contact address. */
+  inquiryHref: "mailto:ethics@princeton.edu",
   description:
     "Fostering rigorous ethical inquiry and moral reflection within the Princeton community. We seek to cultivate a space where students can wrestle with life's most important questions.",
   links: {
@@ -48,9 +52,19 @@ export const sponsors: Sponsor[] = [
 export interface NavItem {
   label: string;
   href: string;
+  /** Sub-links listed under this item in the menu overlay. */
+  children?: NavItem[];
 }
 
-/** Links shown in the scrolled-in desktop header (JOIN US renders as a button). */
+/** Each initiative's own page, listed under INITIATIVES in the menu. */
+export const initiativeNav: NavItem[] = [
+  { label: "Telos", href: "/telos" },
+  { label: "Interview Series", href: "/initiatives/interview-series" },
+  { label: "Princeton Ethics Bowl", href: "/ethics-bowl" },
+  { label: "NJ High School Ethics Bowl", href: "/njhseb" },
+];
+
+/** Links shown in the scrolled-in desktop header (INQUIRE renders as a button). */
 export const primaryNav: NavItem[] = [
   { label: "ABOUT", href: "/about" },
   { label: "INITIATIVES", href: "/initiatives" },
@@ -60,15 +74,15 @@ export const primaryNav: NavItem[] = [
 export const menuNav: NavItem[] = [
   { label: "ABOUT", href: "/about" },
   { label: "TEAM", href: "/team" },
-  { label: "INITIATIVES", href: "/initiatives" },
-  { label: "JOIN US", href: "/join" },
+  { label: "INITIATIVES", href: "/initiatives", children: initiativeNav },
+  { label: "INQUIRE", href: siteConfig.inquiryHref },
 ];
 
 export const footerNav: { heading: string; items: (NavItem & { external?: boolean })[] }[] = [
   {
     heading: "Connect",
     items: [
-      { label: "Join Us", href: "/join" },
+      { label: "Inquire", href: siteConfig.inquiryHref, external: true },
       ...(registrationOpen ? [{ label: "Ethics Bowl Registration", href: "/register" }] : []),
       ...(isVolunteerFormOpen()
         ? [{ label: "Volunteer at the Ethics Bowl", href: "/volunteer" }]

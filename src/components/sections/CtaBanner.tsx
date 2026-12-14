@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import Button from "@/components/ui/Button";
+import CtaLink from "@/components/ui/CtaLink";
 
 interface CtaAction {
   label: string;
+  /** App route, or a mailto: link. */
   href: string;
+  /** Open a non-route link (e.g. a PDF) in a new tab. */
+  external?: boolean;
 }
 
 interface CtaBannerProps {
@@ -33,11 +36,15 @@ export default function CtaBanner({ title, description, actions, children }: Cta
           )}
           <div className="flex flex-col justify-center gap-4 sm:flex-row stagger-3">
             {actions.map((action) => (
-              <Link key={action.href + action.label} to={action.href}>
+              <CtaLink
+                key={action.href + action.label}
+                href={action.href}
+                external={action.external}
+              >
                 <Button variant="inverted" size="lg">
                   {action.label}
                 </Button>
-              </Link>
+              </CtaLink>
             ))}
           </div>
           {children}

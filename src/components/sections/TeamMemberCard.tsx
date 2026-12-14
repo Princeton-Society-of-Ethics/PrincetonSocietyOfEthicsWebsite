@@ -1,4 +1,11 @@
-import { ArrowRight, GraduationCap, Linkedin, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  FileText,
+  Globe,
+  GraduationCap,
+  Linkedin,
+  type LucideIcon,
+} from "lucide-react";
 import type { TeamMember } from "@/content/team";
 import { cn } from "@/lib/utils";
 
@@ -8,7 +15,7 @@ interface ProfileLinkProps {
   icon: LucideIcon;
 }
 
-/** Subtle external link under a member's role (LinkedIn, faculty page). */
+/** Subtle external link under a member's role (website, CV, faculty page, LinkedIn). */
 function ProfileLink({ href, label, icon: Icon }: ProfileLinkProps) {
   return (
     <a
@@ -91,6 +98,8 @@ export default function TeamMemberCard({ member, size = "default" }: TeamMemberC
         <p className="mt-1 text-xs leading-snug text-muted-foreground/80">{member.affiliation}</p>
       )}
 
+      {member.websiteUrl && <ProfileLink href={member.websiteUrl} label="Website" icon={Globe} />}
+      {member.cvUrl && <ProfileLink href={member.cvUrl} label="CV" icon={FileText} />}
       {member.facultyPageUrl && (
         <ProfileLink href={member.facultyPageUrl} label="Faculty Page" icon={GraduationCap} />
       )}

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Button from "@/components/ui/Button";
+import FounderLink from "@/components/ui/FounderLink";
 
 /** Dark "About Us" band on the home page with a photo and mission summary. */
 export default function AboutPreview() {
@@ -37,11 +38,11 @@ export default function AboutPreview() {
 
           <div className="space-y-6 text-lg leading-relaxed text-white/80">
             <p>
-              Founded in 2023 by Joel Ibabao, the Princeton Undergraduate Society of Ethics serves
-              as the university's premier forum for ethical discourse. We believe that the most
-              pressing issues of our time are not merely technical or empirical, but fundamental
-              questions of value. How should self-driving cars make decisions when harm is
-              unavoidable? Should prisons prioritize in-person visitation over phone or video
+              Founded in 2023 by <FounderLink />, the Princeton Undergraduate Society of Ethics
+              serves as the university's premier forum for ethical discourse. We believe that the
+              most pressing issues of our time are not merely technical or empirical, but
+              fundamental questions of value. How should self-driving cars make decisions when harm
+              is unavoidable? Should prisons prioritize in-person visitation over phone or video
               calls, even when doing so is more costly or difficult to administer? Do animals
               deserve the same moral consideration as humans when their suffering is at stake?
             </p>

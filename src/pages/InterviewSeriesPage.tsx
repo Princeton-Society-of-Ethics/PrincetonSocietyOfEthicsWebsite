@@ -14,8 +14,20 @@ export default function InterviewSeriesPage() {
             Interview <Accent>Series</Accent>
           </>
         }
-        subtitle="Conversations with leading philosophers and ethicists—the ideas that define who we are and what we owe each other."
+        subtitle="Conversations from Telos, Princeton's undergraduate ethics magazine."
       />
+
+      <section className="border-b border-border py-16 animate-fade-in-up">
+        <div className="container max-w-3xl">
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            Telos's Interview Series features conversations with philosophers, ethicists, and public
+            intellectuals on major questions in moral philosophy and public life. Through these
+            interviews, we explore the ideas that define who we are, how we ought to live, and what
+            we owe one another. The series brings philosophical inquiry to a broader audience and
+            invites thoughtful engagement with the ethical questions of our time.
+          </p>
+        </div>
+      </section>
 
       <section className="py-20 animate-fade-in-up">
         <div className="container">

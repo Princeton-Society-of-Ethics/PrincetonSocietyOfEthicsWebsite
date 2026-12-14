@@ -25,6 +25,7 @@ import Textarea from "@/components/ui/Textarea";
 import { ethicsBowlRegistration, isRegistrationOpen } from "@/content/ethicsBowlRegistration";
 import {
   affiliationOptions,
+  availabilityWindows,
   ethicsBowlVolunteer,
   eventYear,
   heardFromOptions,
@@ -46,6 +47,7 @@ const { eventName, event } = ethicsBowlRegistration;
 const { contactEmail, rulesUrl } = ethicsBowlVolunteer;
 const fullEventName = `${eventYear} ${eventName}`;
 const ROLES_MESSAGE = "Select at least one role.";
+const AVAILABILITY_MESSAGE = "Select at least one time window.";
 
 const STEPS: FormStepInfo[] = [
   {
@@ -61,7 +63,7 @@ const STEPS: FormStepInfo[] = [
   {
     label: "Availability",
     title: "Availability",
-    description: `The event runs ${event.time} on ${event.date}. Flexible scheduling is available.`,
+    description: `The event runs ${event.time} on ${event.date}. Select every window you can make.`,
   },
   {
     label: "Experience",
@@ -140,18 +142,22 @@ function VolunteerForm() {
     if (!formRef.current) return;
     const data = new FormData(formRef.current);
     const snapshot = Object.fromEntries(Array.from(data, ([key, value]) => [key, String(value)]));
-    // Several roles can be checked; keep all of them, not just the last.
+    // Several roles and time windows can be checked; keep all of them, not just the last.
     snapshot.roles = data.getAll("roles").map(String).join(", ");
+    snapshot.availability = data.getAll("availability").map(String).join(", ");
     setValues(snapshot);
   }
 
-  /** At least one role checkbox must be ticked; the message sits on the first one. */
-  function updateRolesValidity() {
-    const boxes = formRef.current?.querySelectorAll<HTMLInputElement>("input[name=roles]");
+  /** At least one box in a checkbox group must be ticked; the message sits on the first one. */
+  function updateCheckGroupValidity(name: string, message: string) {
+    const boxes = formRef.current?.querySelectorAll<HTMLInputElement>(`input[name=${name}]`);
     if (!boxes?.length) return;
     const anyChecked = Array.from(boxes).some((box) => box.checked);
-    boxes[0].setCustomValidity(anyChecked ? "" : ROLES_MESSAGE);
+    boxes[0].setCustomValidity(anyChecked ? "" : message);
   }
+  const updateRolesValidity = () => updateCheckGroupValidity("roles", ROLES_MESSAGE);
+  const updateAvailabilityValidity = () =>
+    updateCheckGroupValidity("availability", AVAILABILITY_MESSAGE);
 
   function showFieldError(el: HTMLInputElement) {
     setFieldErrors((prev) => ({
@@ -169,6 +175,7 @@ function VolunteerForm() {
   /** The first field in a step that isn't filled in correctly, if any. */
   function firstInvalidField(index: number): HTMLInputElement | undefined {
     if (index === 0) updateRolesValidity();
+    if (index === 2) updateAvailabilityValidity();
     const fieldset = stepRefs.current[index];
     if (!fieldset) return undefined;
     return Array.from(fieldset.elements).find(
@@ -238,6 +245,7 @@ function VolunteerForm() {
     const field = (name: string) => String(data.get(name) ?? "").trim();
     const heard = field("heardFrom");
     const affiliation = field("affiliation");
+    const windows = data.getAll("availability").map(String);
 
     setStatus({ kind: "submitting" });
     const result = await submitVolunteerRegistration({
@@ -248,8 +256,8 @@ function VolunteerForm() {
       phone: field("phone"),
       affiliation: affiliation === "Other" ? `Other: ${field("affiliationOther")}` : affiliation,
       department: affiliation && affiliation !== "Other" ? field("department") : "",
-      fullDay: field("fullDay"),
-      availableHours: field("fullDay") === "No" ? field("availableHours") : "",
+      fullDay: windows.length === availabilityWindows.length ? "Yes" : "No",
+      availableHours: windows.join(", "),
       priorExperience: field("priorExperience"),
       experienceDetails: field("priorExperience") === "Yes" ? field("experienceDetails") : "",
       needs: field("needs"),
@@ -427,22 +435,24 @@ function VolunteerForm() {
                 </FormStep>
 
                 <FormStep {...stepProps(2)}>
-                  <RadioGroup
-                    name="fullDay"
-                    legend={`Are you available for the entire event on ${event.date}, from ${event.time}?`}
-                    options={["Yes", "No"]}
-                  />
-                  {values.fullDay === "No" && (
-                    <FormField id="availableHours" label="Please specify your available hours">
-                      <Input
-                        id="availableHours"
-                        name="availableHours"
-                        placeholder="9:00 AM to 1:00 PM"
-                        className={cn("h-12 animate-fade-in", fieldGlow)}
-                        required
-                      />
-                    </FormField>
-                  )}
+                  <fieldset>
+                    <legend className="mb-4 text-sm font-medium text-foreground">
+                      Which time windows on {event.date} are you available for? Select all that
+                      apply.
+                    </legend>
+                    <div className="space-y-4">
+                      {availabilityWindows.map((window) => (
+                        <CheckOption
+                          key={window}
+                          name="availability"
+                          value={window}
+                          onChange={updateAvailabilityValidity}
+                        >
+                          {window}
+                        </CheckOption>
+                      ))}
+                    </div>
+                  </fieldset>
                 </FormStep>
 
                 <FormStep {...stepProps(3)}>
@@ -699,14 +709,7 @@ function Review({
     },
     {
       step: 2,
-      rows: [
-        [
-          "Available",
-          get("fullDay") === "No"
-            ? `Part of the day: ${get("availableHours")}`
-            : get("fullDay") && "The entire event",
-        ],
-      ],
+      rows: [["Available", get("availability").split(", ").filter(Boolean).join("\n")]],
     },
     {
       step: 3,

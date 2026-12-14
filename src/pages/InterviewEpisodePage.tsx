@@ -29,7 +29,7 @@ export default function InterviewEpisodePage() {
         backLink={{ label: "All interviews", href: SERIES_PATH }}
         kicker={<PodcastKicker>Episode {number} · In conversation with</PodcastKicker>}
         title={episode.guest}
-        subtitle={episode.affiliation}
+        subtitle={[episode.topic, episode.affiliation].filter(Boolean).join(" · ") || undefined}
       />
 
       {/* Video on the left, lined up with the title; details beside it */}

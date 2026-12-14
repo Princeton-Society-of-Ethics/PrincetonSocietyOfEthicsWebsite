@@ -3,6 +3,8 @@ export interface PodcastEpisode {
   id: string;
   /** Who the conversation is with; the episode's heading. */
   guest: string;
+  /** What the conversation is about, shown under the name, e.g. "On moral antirealism". */
+  topic?: string;
   /** Optional line under the name, e.g. "Philosopher of technology, The New School". */
   affiliation?: string;
   date?: string;
@@ -30,6 +32,18 @@ export const episodes: PodcastEpisode[] = [
   {
     id: "peter-asaro",
     guest: "Peter Asaro",
+    topic: "On autonomous weapons",
+    duration: "1 hr 32 min",
+    videoSrc:
+      "https://wmglpeo1wu4tgxlq.public.blob.vercel-storage.com/interviews/Peter%20Asaro%20Podcast%20Episode.mp4",
+  },
+  {
+    id: "lance-bush",
+    guest: "Lance Bush",
+    topic: "On moral antirealism",
+    duration: "1 hr 46 min",
+    videoSrc:
+      "https://wmglpeo1wu4tgxlq.public.blob.vercel-storage.com/interviews/Lance%20Bush%20Telos%20Interview%20(moral%20anti-realism).mp4",
   },
 ];
 

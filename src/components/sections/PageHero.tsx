@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 interface PageHeroProps {
   /** Heading; wrap the highlighted words in <Accent>. */
   title: ReactNode;
-  subtitle?: string;
+  subtitle?: ReactNode;
   /** Optional back link rendered above the title. */
   backLink?: { label: string; href: string };
   /** Optional content rendered above the title (e.g. an icon + kicker). */
